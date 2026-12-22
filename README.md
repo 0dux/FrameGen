@@ -40,23 +40,23 @@ Frame-Gen is a full-stack web application powered by **Next.js 16** and Google's
 
 ### Frontend
 
-| Technology                                                                                                            | Name             | Purpose                                        |
-| :-------------------------------------------------------------------------------------------------------------------- | ---------------- | ---------------------------------------------- |
-| ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)            | Next.js 16       | Modern React framework for SSR & SEO           |
-| ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)                     | React 19         | UI library for building components             |
-| ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)  | Tailwind CSS 4   | High-performance utility CSS                   |
-| ![Framer Motion](https://img.shields.io/badge/Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)        | Framer Motion 12 | Fluid animations and transitions               |
-| ![Shadcn UI](https://img.shields.io/badge/Shadcn_UI-000000?style=for-the-badge&logo=shadcnui&logoColor=white)          | Shadcn UI        | Modern, accessible component library           |
+| Technology                                                                                                           | Name             | Purpose                              |
+| :------------------------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------ |
+| ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)           | Next.js 16       | Modern React framework for SSR & SEO |
+| ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)                   | React 19         | UI library for building components   |
+| ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white) | Tailwind CSS 4   | High-performance utility CSS         |
+| ![Framer Motion](https://img.shields.io/badge/Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)         | Framer Motion 12 | Fluid animations and transitions     |
+| ![Shadcn UI](https://img.shields.io/badge/Shadcn_UI-000000?style=for-the-badge&logo=shadcnui&logoColor=white)        | Shadcn UI        | Modern, accessible component library |
 
 ### Backend
 
-| Technology                                                                                                            | Name             | Purpose                                     |
-| :-------------------------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------- |
-| ![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)              | Express 5        | Web server framework for REST APIs          |
-| ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)              | MongoDB          | Scalable NoSQL database                     |
-| ![Google Gemini](https://img.shields.io/badge/Google_Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white) | Google Gemini AI | Advanced image & prompt generation          |
-| ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)     | TypeScript       | Static typing for reliability               |
-| ![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white)       | Cloudinary       | Distributed image storage & CDN             |
+| Technology                                                                                                                | Name             | Purpose                            |
+| :------------------------------------------------------------------------------------------------------------------------ | ---------------- | ---------------------------------- |
+| ![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)                  | Express 5        | Web server framework for REST APIs |
+| ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)                  | MongoDB          | Scalable NoSQL database            |
+| ![Google Gemini](https://img.shields.io/badge/Google_Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white) | Google Gemini AI | Advanced image & prompt generation |
+| ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)         | TypeScript       | Static typing for reliability      |
+| ![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white)         | Cloudinary       | Distributed image storage & CDN    |
 
 ## Getting Started
 
@@ -71,12 +71,14 @@ Frame-Gen is a full-stack web application powered by **Next.js 16** and Google's
 ### Installation
 
 1. **Clone the repository**
+
    ```bash
    git clone https://github.com/0dux/frame-gen.git
    cd frame-gen
    ```
 
 2. **Install dependencies**
+
    ```bash
    # Server
    cd server && npm install
@@ -88,6 +90,7 @@ Frame-Gen is a full-stack web application powered by **Next.js 16** and Google's
 3. **Set up environment variables** (see [Environment Variables](#environment-variables))
 
 4. **Run development servers**
+
    ```bash
    # Terminal 1: Backend
    cd server && npm run server
@@ -99,6 +102,7 @@ Frame-Gen is a full-stack web application powered by **Next.js 16** and Google's
 ## Environment Variables
 
 ### Server (`/server/.env`)
+
 ```env
 MONGODB_URI=mongodb://localhost:27017/frame-gen
 SESSION_SECRET=your-session-secret
@@ -127,15 +131,16 @@ PORT=4040
 ## Project Structure
 
 ### Workspace Layout
+
 ```mermaid
 graph TD
     Root[frame-gen] --> Client[client - Next.js]
     Root --> Server[server - Express]
-    
+
     Client --> AppDir[app/ - App Router]
     Client --> CompDir[components/ - UI Components]
     Client --> LibDir[lib/ - Utils & Helpers]
-    
+
     Server --> SrcDir[src/]
     SrcDir --> Routes[routes/ - API Routing]
     SrcDir --> Controllers[controllers/ - Business Logic]
@@ -143,53 +148,59 @@ graph TD
 ```
 
 ### Key Directories
+
 - **`client/app/`**: Contains the core logic for the Next.js App Router.
-    - `auth/`: Handle user login and registration flows.
-    - `generate/`: The primary workspace for AI thumbnail creation.
-    - `my-generations/`: Restricted area for users to manage their saved designs.
-    - `community/`: Public gallery to browse and download shared thumbnails.
-    - `context/`: Authentication and theme state management.
-    - `landing/`: Modular sections for the high-conversion landing page.
+  - `auth/`: Handle user login and registration flows.
+  - `generate/`: The primary workspace for AI thumbnail creation.
+  - `my-generations/`: Restricted area for users to manage their saved designs.
+  - `community/`: Public gallery to browse and download shared thumbnails.
+  - `context/`: Authentication and theme state management.
+  - `landing/`: Modular sections for the high-conversion landing page.
 - **`server/src/`**: Houses the backend architecture.
-    - `routes/`: Express routers organized by resource.
-    - `controllers/`: High-level logic for handling requests and AI integration.
-    - `middlewares/`: Security checks, authentication guards, and rate limiting.
+  - `routes/`: Express routers organized by resource.
+  - `controllers/`: High-level logic for handling requests and AI integration.
+  - `middlewares/`: Security checks, authentication guards, and rate limiting.
 
 ## API Endpoints
 
 ### Authentication
-| Method | Endpoint | Description | Auth Required |
-| :--- | :--- | :--- | :---: |
-| POST | `/api/v1/auth/register` | Create a new account | ❌ |
-| POST | `/api/v1/auth/login` | Email/Password login | ❌ |
-| POST | `/api/v1/auth/logout` | Clear session cookie | ✅ |
-| GET | `/api/v1/auth/verify` | Validate current session | ✅ |
+
+| Method | Endpoint                | Description              | Auth Required |
+| :----- | :---------------------- | :----------------------- | :-----------: |
+| POST   | `/api/v1/auth/register` | Create a new account     |      ❌       |
+| POST   | `/api/v1/auth/login`    | Email/Password login     |      ❌       |
+| POST   | `/api/v1/auth/logout`   | Clear session cookie     |      ✅       |
+| GET    | `/api/v1/auth/verify`   | Validate current session |      ✅       |
 
 ### Google OAuth
-| Method | Endpoint | Description | Auth Required |
-| :--- | :--- | :--- | :---: |
-| GET | `/api/v1/googleOAuth/login` | Start Google OAuth flow | ❌ |
-| GET | `/api/v1/googleOAuth/callback` | OAuth redirect handler | ❌ |
+
+| Method | Endpoint                       | Description             | Auth Required |
+| :----- | :----------------------------- | :---------------------- | :-----------: |
+| GET    | `/api/v1/googleOAuth/login`    | Start Google OAuth flow |      ❌       |
+| GET    | `/api/v1/googleOAuth/callback` | OAuth redirect handler  |      ❌       |
 
 ### Thumbnails
-| Method | Endpoint | Description | Auth Required |
-| :--- | :--- | :--- | :---: |
-| POST | `/api/v1/thumbnail/generate` | Generate AI thumbnail | ✅ |
-| DELETE | `/api/v1/thumbnail/delete/:id` | Remove a thumbnail | ✅ |
-| PATCH | `/api/v1/thumbnail/toggle-published/:id` | Share/Unshare with community | ✅ |
-| GET | `/api/v1/thumbnail/community` | Fetch public gallery | ❌ |
-| GET | `/api/v1/thumbnail/download-proxy` | Secure download handler | ✅ |
+
+| Method | Endpoint                                 | Description                  | Auth Required |
+| :----- | :--------------------------------------- | :--------------------------- | :-----------: |
+| POST   | `/api/v1/thumbnail/generate`             | Generate AI thumbnail        |      ✅       |
+| DELETE | `/api/v1/thumbnail/delete/:id`           | Remove a thumbnail           |      ✅       |
+| PATCH  | `/api/v1/thumbnail/toggle-published/:id` | Share/Unshare with community |      ✅       |
+| GET    | `/api/v1/thumbnail/community`            | Fetch public gallery         |      ❌       |
+| GET    | `/api/v1/thumbnail/download-proxy`       | Secure download handler      |      ✅       |
 
 ### User Profile
-| Method | Endpoint | Description | Auth Required |
-| :--- | :--- | :--- | :---: |
-| GET | `/api/v1/user/thumbnails` | Get all user thumbnails | ✅ |
-| GET | `/api/v1/user/thumbnail/:id` | Get specific metadata | ✅ |
-| GET | `/api/v1/user/credits` | Check remaining AI credits | ✅ |
+
+| Method | Endpoint                     | Description                | Auth Required |
+| :----- | :--------------------------- | :------------------------- | :-----------: |
+| GET    | `/api/v1/user/thumbnails`    | Get all user thumbnails    |      ✅       |
+| GET    | `/api/v1/user/thumbnail/:id` | Get specific metadata      |      ✅       |
+| GET    | `/api/v1/user/credits`       | Check remaining AI credits |      ✅       |
 
 ## Deployment
 
 Configured for seamless deployment on **Vercel**.
+
 - Client: Next.js optimized
 - Server: Express serverless functions
 
