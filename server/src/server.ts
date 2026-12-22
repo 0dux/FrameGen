@@ -22,10 +22,8 @@ declare module "express-session" {
 const app = express();
 connectDB();
 
-// Security middleware
 app.use(helmet());
 
-// Rate limiting
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 100,
