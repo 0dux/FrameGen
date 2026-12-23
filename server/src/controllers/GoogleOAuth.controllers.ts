@@ -11,7 +11,7 @@ const scopes = [
   "openid",
 ];
 
-const CLIENT_URL = env.CLIENT_URL;
+const CLIENT_URL = env.CLIENT_URL?.replace(/\/+$/, "");
 
 export const googleLogin = async (req: Request, res: Response) => {
   try {
@@ -28,14 +28,14 @@ export const googleLogin = async (req: Request, res: Response) => {
     req.session.save((err) => {
       if (err) {
         console.error("Session save error:", err);
-        return res.redirect(`${CLIENT_URL}/login?error=session_error`);
+        return res.redirect(`${CLIENT_URL}/auth?error=session_error`);
       }
 
       res.redirect(authorizationUrl);
     });
   } catch (error) {
     console.error("Google OAuth Login Error:", error);
-    return res.redirect(`${CLIENT_URL}/login?error=oauth_failed`);
+    return res.redirect(`${CLIENT_URL}/auth?error=oauth_failed`);
   }
 };
 
@@ -45,12 +45,17 @@ export const googleCallback = async (req: Request, res: Response) => {
 
     if (error) {
       console.error("Google OAuth Error:", error);
-      return res.redirect(`${CLIENT_URL}/login?error=oauth_denied`);
+      return res.redirect(`${CLIENT_URL}/auth?error=oauth_denied`);
     }
 
-    if (state !== req.session.state) {
+    if (
+      typeof state !== "string" ||
+      !state ||
+      !req.session.state ||
+      state !== req.session.state
+    ) {
       console.error("State mismatch. Possible CSRF attack");
-      return res.redirect(`${CLIENT_URL}/login?error=invalid_state`);
+      return res.redirect(`${CLIENT_URL}/auth?error=invalid_state`);
     }
 
     const { tokens } = await oauth2Client.getToken(code as string);
@@ -60,7 +65,7 @@ export const googleCallback = async (req: Request, res: Response) => {
     const { data: googleUser } = await oauth2.userinfo.get();
 
     if (!googleUser.email) {
-      return res.redirect(`${CLIENT_URL}/login?error=no_email`);
+      return res.redirect(`${CLIENT_URL}/auth?error=no_email`);
     }
 
     let user = await User.findOne({ email: googleUser.email });
@@ -82,12 +87,12 @@ export const googleCallback = async (req: Request, res: Response) => {
     req.session.save((err) => {
       if (err) {
         console.error("Session save error:", err);
-        return res.redirect(`${CLIENT_URL}/login?error=session_error`);
+        return res.redirect(`${CLIENT_URL}/auth?error=session_error`);
       }
       return res.redirect(CLIENT_URL as string);
     });
   } catch (error: any) {
     console.error("Google OAuth Callback Error:", error);
-    return res.redirect(`${CLIENT_URL}/login?error=oauth_failed`);
+    return res.redirect(`${CLIENT_URL}/auth?error=oauth_failed`);
   }
 };

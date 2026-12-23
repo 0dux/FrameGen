@@ -88,10 +88,26 @@ const AuthPage = () => {
   const googleLogin = () => {
     const isDev = process.env.NODE_ENV === "development";
     const baseUrl = isDev
-      ? process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000"
+      ? process.env.NEXT_PUBLIC_API_URL || "http://localhost:4040"
       : "";
     window.location.href = `${baseUrl}/api/v1/googleOAuth/login`;
   };
+
+  // Surface OAuth errors redirected back from the server
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const oauthError = params.get("error");
+    if (!oauthError) return;
+
+    const messages: Record<string, string> = {
+      invalid_state: "Google sign-in session expired. Please try again.",
+      oauth_denied: "Google sign-in was cancelled.",
+      session_error: "Could not start your session. Please try again.",
+      no_email: "Your Google account did not share an email address.",
+      oauth_failed: "Google sign-in failed. Please try again.",
+    };
+    setError(messages[oauthError] ?? "Authentication failed. Please try again.");
+  }, []);
 
   // Handle initial redirect for already-logged-in users
   useEffect(() => {
